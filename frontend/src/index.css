@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Custom typography tokens for Inter (body) & Poppins (headings) */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #0a1026;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle engineering dot-grid background texture for hero & sections */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.13) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
