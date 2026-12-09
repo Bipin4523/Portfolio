@@ -20,10 +20,7 @@ export default function HeroSection({ onNotify }) {
   };
 
   const handleResumeDownload = () => {
-    onNotify?.(
-      'Starter resume PDF downloaded. Replace frontend/public/Bipin_Pusuluri_Resume.pdf with your final resume anytime.',
-      'success'
-    );
+    onNotify?.('Downloading Bipin Pusuluri Resume (PDF)...', 'success');
   };
 
   return (

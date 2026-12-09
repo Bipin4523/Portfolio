@@ -1,35 +1,35 @@
 /**
  * Experience & Academic Timeline entries.
- *
- * Update placeholder dates whenever official start/end dates are ready.
  */
 export const EXPERIENCE_TIMELINE = [
   {
     id: 'inamigos-internship',
-    role: 'AI & ML Intern',
+    role: 'Artificial Intelligence and Machine Learning Intern',
     organization: 'InAmigos Foundation',
     type: 'Internship',
-    period: 'Internship Period Placeholder (Update Dates)',
+    period: '04 Sep 2026 – 19 Sep 2026 (Virtual)',
+    certificateFile: '/certificates/inamigos-internship.pdf',
     summary:
-      'Completed an AI & ML Internship with InAmigos Foundation, gaining hands-on exposure to Artificial Intelligence and Machine Learning workflows in a collaborative environment.',
+      'Completed an internship in Artificial Intelligence and Machine Learning at InAmigos Foundation, working on assigned AI/ML learning activities and project-related tasks.',
     highlights: [
-      'Explored core Artificial Intelligence and Machine Learning concepts using Python.',
-      'Applied structured problem-solving toward practical AI/ML tasks.',
-      'Strengthened readiness for further AI/ML engineering and research initiatives.',
+      'Completed an internship in Artificial Intelligence and Machine Learning.',
+      'Worked on assigned AI/ML learning activities and project-related tasks.',
+      'Gained practical exposure to AI/ML concepts and strengthened problem-solving skills.',
     ],
     tags: ['Artificial Intelligence', 'Machine Learning', 'Python'],
   },
   {
     id: 'vardhaman-btech',
     role: 'B.Tech Undergraduate — CSE (AI & ML)',
-    organization: 'Vardhaman College of Engineering',
+    organization: 'Vardhaman College of Engineering, Hyderabad',
     type: 'Education Milestone',
-    period: '2nd Year (Ongoing)',
+    period: '2025 – 2029 • CGPA: 8.83',
+    certificateFile: '',
     summary:
       'Pursuing Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence & Machine Learning), building foundations in DSA, core CS, and full-stack software engineering.',
     highlights: [
-      'Studying Computer Science fundamentals, Operating Systems, and Data Structures & Algorithms.',
-      'Developing full-stack applications with React while learning Spring Boot and Python FastAPI.',
+      'Maintaining a strong academic record (CGPA: 8.83) while participating in technical hackathons and coding competitions.',
+      'Developing full-stack applications with React.js, Java, Spring Boot, and SQL databases.',
       'Preparing toward the goal of becoming an AI/ML Engineer and pursuing higher studies at an IIT.',
     ],
     tags: ['B.Tech CSE (AI & ML)', 'DSA', 'Full-Stack Development'],

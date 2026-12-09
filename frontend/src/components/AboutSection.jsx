@@ -91,9 +91,16 @@ export default function AboutSection() {
                   <p className="mt-1 text-sm font-medium text-slate-700">
                     {PROFILE.education.degree}
                   </p>
-                  <p className="mt-1 inline-block rounded-full bg-slate-100 px-3 py-0.5 text-xs font-semibold text-slate-700">
-                    {PROFILE.education.year}
-                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <span className="inline-block rounded-full bg-slate-100 px-3 py-0.5 text-xs font-semibold text-slate-700">
+                      {PROFILE.education.year}
+                    </span>
+                    {PROFILE.education.cgpa && (
+                      <span className="inline-block rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700">
+                        CGPA: {PROFILE.education.cgpa}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

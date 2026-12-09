@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, CheckCircle2, GraduationCap } from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle2, Eye, GraduationCap } from 'lucide-react';
 import { EXPERIENCE_TIMELINE } from '../data/experience';
+import CertificateModal from './CertificateModal';
 import SectionHeader from './SectionHeader';
 
 /**
@@ -8,6 +10,8 @@ import SectionHeader from './SectionHeader';
  * vertical timeline layout.
  */
 export default function ExperienceSection() {
+  const [selectedCert, setSelectedCert] = useState(null);
+
   return (
     <section
       id="experience"
@@ -85,15 +89,35 @@ export default function ExperienceSection() {
                       ))}
                     </ul>
 
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap gap-2">
+                        {item.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {item.certificateFile && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedCert({
+                              title: `${item.role} — Certificate`,
+                              issuer: item.organization,
+                              completionDate: item.period,
+                              certificateFile: item.certificateFile,
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:opacity-95"
                         >
-                          {tag}
-                        </span>
-                      ))}
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>View Internship Certificate</span>
+                        </button>
+                      )}
                     </div>
                   </article>
                 </motion.div>
@@ -102,6 +126,11 @@ export default function ExperienceSection() {
           </div>
         </div>
       </div>
+
+      <CertificateModal
+        certificate={selectedCert}
+        onClose={() => setSelectedCert(null)}
+      />
     </section>
   );
 }

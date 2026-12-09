@@ -1,8 +1,5 @@
 /**
  * Categorized technical skills without invented numeric proficiency bars.
- *
- * Only skills explicitly stated or actively used in this portfolio workflow
- * are listed here, with "Currently Learning" tags matching Bipin's learning path.
  */
 export const SKILL_CATEGORIES = [
   {
@@ -27,17 +24,21 @@ export const SKILL_CATEGORIES = [
     items: [
       { name: 'HTML5' },
       { name: 'CSS3' },
-      { name: 'React' },
+      { name: 'React.js' },
     ],
   },
   {
     id: 'backend',
-    title: 'Backend Development',
-    subtitle: 'Actively expanding skills in scalable APIs and server-side architecture.',
+    title: 'Backend & Databases',
+    subtitle: 'Server-side engineering, RESTful APIs, and relational databases.',
     iconName: 'Server',
     accent: 'from-blue-700 to-cyan-600',
     items: [
-      { name: 'Spring Boot', status: 'Learning' },
+      { name: 'Java' },
+      { name: 'Spring Boot' },
+      { name: 'REST APIs' },
+      { name: 'MySQL' },
+      { name: 'PostgreSQL' },
       { name: 'Python FastAPI', status: 'Learning' },
     ],
   },
@@ -56,13 +57,13 @@ export const SKILL_CATEGORIES = [
   {
     id: 'tools',
     title: 'Tools & Technologies',
-    subtitle: 'Everyday development environment, styling, and API integration workflow.',
+    subtitle: 'Everyday development environment, styling, and version control workflow.',
     iconName: 'Wrench',
     accent: 'from-slate-800 to-blue-700',
     items: [
-      { name: 'Git & GitHub' },
+      { name: 'Git' },
+      { name: 'GitHub' },
       { name: 'VS Code' },
-      { name: 'REST APIs' },
       { name: 'Tailwind CSS' },
       { name: 'Vite' },
     ],

@@ -26,7 +26,7 @@ export const PROJECT_CATEGORIES = [
  *      highlights: ['Feature or technical insight 1', 'Feature or technical insight 2'],
  *      technologies: ['Python', 'FastAPI', 'React'],
  *      image: aimlImg,
- *      githubUrl: 'https://github.com/your-username/your-repo',
+ *      githubUrl: 'https://github.com/Bipin4523/your-repo',
  *      demoUrl: 'https://your-live-demo-url.com',
  *      isPlaceholderSlot: false,
  *    }
@@ -34,18 +34,18 @@ export const PROJECT_CATEGORIES = [
 export const PROJECTS = [
   {
     id: 'talenthub',
-    title: 'TalentHub – Digital Student Showcase',
+    title: 'TalentHub – Digital Showcase Platform',
     category: 'Full-Stack',
     description:
-      'A digital student showcase platform designed to present student profiles, skills, and project portfolios in a clean, discoverable format.',
+      'A student-focused digital platform designed to help students create professional profiles, showcase technical skills and projects, and explore career opportunities.',
     longDescription:
-      'TalentHub – Digital Student Showcase focuses on giving students a structured space to organize their technical background, showcase projects, and share their learning progress with peers and mentors through an intuitive web interface.',
+      'TalentHub – Digital Showcase Platform provides students with a structured, centralized dashboard to build professional profiles, present technical portfolios, and discover mentorship and career opportunities.',
     highlights: [
-      'Structured presentation of student profiles, skills, and project cards.',
-      'Responsive UI layout built for desktop, tablet, and mobile screens.',
-      'Modular component structure designed for easy content updates.',
+      'Features student profiles, digital portfolios, and a centralized student dashboard.',
+      'Supports skill showcasing, mentorship, and career opportunity discovery.',
+      'Built across frontend and backend using React.js, Spring Boot, and MySQL.',
     ],
-    technologies: ['React', 'JavaScript', 'HTML5', 'CSS3'],
+    technologies: ['React.js', 'HTML5', 'CSS3', 'JavaScript', 'Java', 'Spring Boot', 'MySQL'],
     image: talenthubImg,
     githubUrl: '',
     demoUrl: '',

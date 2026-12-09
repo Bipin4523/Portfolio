@@ -2,14 +2,11 @@
  * Certifications & Upcoming Credential Placeholders.
  *
  * HOW TO ATTACH AN EXISTING CERTIFICATE PDF OR IMAGE:
- * Option A (Recommended for PDFs or images in `public/certificates/`):
- *   1. Copy your file into `frontend/public/certificates/` (e.g., `python-essentials-2.pdf` or `aws-cert.png`).
- *   2. Set `certificateFile: '/certificates/python-essentials-2.pdf'` (or `'/certificates/aws-cert.png'`).
+ * Option A (Files inside `frontend/public/certificates/`):
+ *   Set `certificateFile: '/certificates/your-file.pdf'` (or `.jpg`/`.png`).
  *
- * Option B (For images imported from `src/assets/`):
- *   1. Put the image inside `frontend/src/assets/` and import it at the top:
- *      `import ciscoCertImg from '../assets/cisco-python.png';`
- *   2. Set `certificateFile: ciscoCertImg`.
+ * Option B (Images imported from `frontend/src/assets/`):
+ *   Import the image at the top and assign `certificateFile: importedImg`.
  */
 export const CERTIFICATIONS = [
   {
@@ -18,36 +15,70 @@ export const CERTIFICATIONS = [
     issuer: 'Cisco Networking Academy',
     completionDate: '25 Oct 2026',
     certificateId: '7afe18f4-3237-4c2a-b891-225f35301644',
-    verificationUrl: 'https://www.netacad.com/certificates/?issuanceId=7afe18f4-3237-4c2a-b891-225f35301644',
-    // Copy your Cisco PDF into `frontend/public/certificates/python-essentials-2.pdf`
-    // and set this value to '/certificates/python-essentials-2.pdf' to enable the inline PDF viewer.
-    certificateFile: '',
+    verificationUrl: '',
+    certificateFile: '/certificates/python-essentials-2.pdf',
     description:
-      'Completed Python Essentials 2 offered through the Cisco Networking Academy program (in collaboration with Python Institute), covering modules, packages, OOP, exceptions, and file processing.',
+      'Completed Python Essentials 2 offered through the Cisco Networking Academy program (Python Institute), covering modules, packages, OOP, exceptions, and file processing.',
     isPlaceholder: false,
   },
   {
-    id: 'future-cert-aiml',
-    title: 'Upcoming AI & Machine Learning Certification',
-    issuer: 'Future Certification Placeholder',
-    completionDate: 'To Be Updated',
-    certificateId: '',
+    id: 'cisco-python-essentials-1',
+    title: 'Python Essentials 1',
+    issuer: 'Cisco Networking Academy',
+    completionDate: '01 Oct 2026',
+    certificateId: '4b11cc58-382c-44f3-82cf-4a143399227f',
     verificationUrl: '',
-    certificateFile: '',
+    certificateFile: '/certificates/python-essentials-1.pdf',
     description:
-      'Reserved slot for an upcoming Artificial Intelligence or Machine Learning credential. Update this card in `src/data/certifications.js` upon completion.',
-    isPlaceholder: true,
+      'Completed Python Essentials 1 offered through the Cisco Networking Academy program, covering Python syntax, data types, control flow, functions, and data collections.',
+    isPlaceholder: false,
   },
   {
-    id: 'future-cert-fullstack',
-    title: 'Upcoming Full-Stack / Backend Certification',
-    issuer: 'Future Certification Placeholder',
+    id: 'inamigos-aiml-internship-cert',
+    title: 'AI Machine Learning Internship',
+    issuer: 'InAmigos Foundation',
+    completionDate: '04 Sep 2026 – 19 Sep 2026',
+    certificateId: 'Regd: U85300CT2020NPL010641',
+    verificationUrl: '',
+    certificateFile: '/certificates/inamigos-internship.pdf',
+    description:
+      'Certificate of Internship awarded by InAmigos Foundation acknowledging successful completion of the Artificial Intelligence & Machine Learning Internship (issued 30 Sep 2026).',
+    isPlaceholder: false,
+  },
+  {
+    id: 'tcs-ion-career-edge',
+    title: 'TCS iON Career Edge – Young Professional',
+    issuer: 'TCS iON (Tata Consultancy Services)',
+    completionDate: '04 Aug 2026 (21 Jul – 04 Aug 2026)',
+    certificateId: '272697-33053376-1016',
+    verificationUrl: '',
+    certificateFile: '/certificates/tcs-ion-career-edge.jpg',
+    description:
+      'Certificate of Achievement covering communication, soft skills, presentation, interview skills, problem-solving mindset, IT foundational skills, and an overview of AI.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'nptel-incubation-entrepreneurship',
+    title: 'Understanding Incubation and Entrepreneurship (Elite)',
+    issuer: 'NPTEL • IIT Bombay (SWAYAM)',
+    completionDate: 'Jan – Apr 2026 (12-week course)',
+    certificateId: 'NPTEL26DE06S356203742',
+    verificationUrl: '',
+    certificateFile: '/certificates/nptel-incubation-entrepreneurship.pdf',
+    description:
+      'Earned Elite NPTEL Online Certification from IIT Bombay with a consolidated score of 75% (Online Assignments: 24.38/25, Proctored Exam: 51/75; 4 credits recommended).',
+    isPlaceholder: false,
+  },
+  {
+    id: 'future-cert-slot',
+    title: 'Upcoming Certification Placeholder',
+    issuer: 'Future Certification Slot',
     completionDate: 'To Be Updated',
     certificateId: '',
     verificationUrl: '',
     certificateFile: '',
     description:
-      'Reserved slot for future Spring Boot, FastAPI, or cloud/full-stack certifications as part of ongoing technical growth.',
+      'Reserved slot for future AI/ML, Spring Boot, or FastAPI certifications. Edit `src/data/certifications.js` to add new credentials anytime.',
     isPlaceholder: true,
   },
 ];

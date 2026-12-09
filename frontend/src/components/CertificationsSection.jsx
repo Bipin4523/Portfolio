@@ -160,24 +160,26 @@ export default function CertificationsSection({ onNotify }) {
                         </button>
                       )}
 
-                      <button
-                        type="button"
-                        onClick={() => handleVerifyClick(cert)}
-                        className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${
-                          cert.isPlaceholder
-                            ? 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                            : hasFile
-                            ? 'border border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
-                            : 'bg-slate-900 text-white hover:bg-gradient-to-r hover:from-blue-600 hover:to-purple-600'
-                        }`}
-                      >
-                        <span>
-                          {cert.verificationUrl
-                            ? 'Verify Credential'
-                            : 'Verification Link'}
-                        </span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </button>
+                      {(cert.verificationUrl || !hasFile) && (
+                        <button
+                          type="button"
+                          onClick={() => handleVerifyClick(cert)}
+                          className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${
+                            cert.isPlaceholder
+                              ? 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                              : hasFile
+                              ? 'border border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                              : 'bg-slate-900 text-white hover:bg-gradient-to-r hover:from-blue-600 hover:to-purple-600'
+                          }`}
+                        >
+                          <span>
+                            {cert.verificationUrl
+                              ? 'Verify Credential'
+                              : 'Verification Link'}
+                          </span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
