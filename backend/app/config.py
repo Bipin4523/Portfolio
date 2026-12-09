@@ -2,7 +2,7 @@
 Application configuration loader for the Bipin.dev backend.
 
 Uses Pydantic Settings so environment variables from `backend/.env` are
-validated automatically and never hardcoded in source files.
+validated automatically and secrets are never hardcoded in source files.
 """
 
 from functools import lru_cache
@@ -26,6 +26,14 @@ class Settings(BaseSettings):
     cors_origins: str = Field(
         default="http://localhost:5173,http://127.0.0.1:5173"
     )
+
+    # Resend transactional email settings (loaded from backend/.env)
+    resend_api_key: str = Field(default="")
+    resend_from_email: str = Field(
+        default="Bipin.dev Portfolio <onboarding@resend.dev>"
+    )
+    contact_to_email: str = Field(default="pusuluribipin@gmail.com")
+    email_timeout_seconds: float = Field(default=15.0, ge=3.0, le=60.0)
 
     model_config = SettingsConfigDict(
         env_file=str(BACKEND_DIR / ".env"),

@@ -14,11 +14,12 @@ EMAIL_REGEX = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 
 
 class HealthResponse(BaseModel):
-    """Backend health check payload."""
+    """Backend health check payload (never reveals API keys)."""
 
     status: Literal["ok"]
     app_name: str
     version: str
+    email_configured: bool
 
 
 class ContactRequest(BaseModel):
@@ -47,7 +48,7 @@ class ContactRequest(BaseModel):
 
 
 class ContactResponse(BaseModel):
-    """Confirmation returned after contact validation succeeds."""
+    """Confirmation returned after contact email delivery succeeds."""
 
-    status: Literal["received"]
+    status: Literal["sent"]
     message: str

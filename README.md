@@ -167,6 +167,10 @@ Vite automatically proxies all `/api/*` requests from `http://localhost:5173` to
 | --- | --- | --- |
 | `APP_ENV` | `development` | Environment label (`development` or `production`) |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated frontend origins permitted by CORS |
+| `RESEND_API_KEY` | *(blank)* | Resend API key stored strictly on the backend for contact form emails |
+| `RESEND_FROM_EMAIL` | `Bipin.dev Portfolio <onboarding@resend.dev>` | Verified Resend sender address (or Resend onboarding sender) |
+| `CONTACT_TO_EMAIL` | `pusuluribipin@gmail.com` | Destination email address receiving contact form inquiries |
+| `EMAIL_TIMEOUT_SECONDS` | `15` | Timeout for Resend API HTTP requests |
 
 ### Frontend (`frontend/.env`, optional for production)
 

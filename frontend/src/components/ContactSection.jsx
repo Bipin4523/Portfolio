@@ -217,11 +217,8 @@ export default function ContactSection({ onNotify }) {
           >
             <h3 className="text-xl font-bold text-slate-900">Send a Message</h3>
             <p className="mt-1 text-sm text-slate-600">
-              Validated both on the client and via the FastAPI{' '}
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">
-                /api/contact
-              </code>{' '}
-              endpoint.
+              Send a direct message straight to Bipin&apos;s inbox, or reach out via
+              Email, LinkedIn, or GitHub.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
