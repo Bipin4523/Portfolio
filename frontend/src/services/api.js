@@ -40,6 +40,12 @@ async function requestJson(path, options = {}) {
         ? data.detail.map((err) => err.msg).join(' ')
         : data?.detail;
 
+      if (!detail && response.status === 404) {
+        throw new Error(
+          'Contact API route (/api/contact) was not found. On Vercel, ensure Root Directory is set to "frontend" so frontend/api/contact.js deploys.'
+        );
+      }
+
       if (!detail && (response.status === 502 || response.status === 504)) {
         throw new Error(
           'Backend email server on port 8000 is not responding. Ensure FastAPI (uvicorn) is running and try again.'

@@ -56,6 +56,9 @@ A modern, responsive, full-stack personal developer portfolio built for **Bipin 
 ```text
 Portfolio/
 ├── frontend/
+│   ├── api/                        # Vercel Serverless Functions (/api/contact & /api/health)
+│   │   ├── contact.js
+│   │   └── health.js
 │   ├── public/
 │   │   ├── certificates/
 │   │   │   ├── inamigos-internship.pdf
@@ -219,10 +222,11 @@ source venv/bin/activate
 pytest -v
 ```
 
-### Frontend Production Build (`vite build`)
+### Frontend Tests & Production Build
 
 ```bash
 cd frontend
+npm test
 npm run build
 ```
 
@@ -240,13 +244,17 @@ npm run build
 
 ## Deployment Instructions
 
-1. **Deploy the Backend (Render / Railway / Fly.io)**:
-   - Root directory: `backend`
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - Add environment variables in your host dashboard: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and `CORS_ORIGINS=https://your-frontend-domain.vercel.app`.
-2. **Deploy the Frontend (Vercel / Netlify)**:
-   - Root directory: `frontend`
-   - Build command: `npm run build`
-   - Output directory: `dist`
-   - Set environment variable `VITE_API_BASE_URL=https://your-backend-service.onrender.com/api`.
+### Recommended — Single-Project Deploy on Vercel (Frontend + Serverless `/api/contact`)
+1. Import the GitHub repository into **Vercel**.
+2. Set **Root Directory** to `frontend` (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`).
+3. Add Environment Variables in **Vercel → Project Settings → Environment Variables**:
+   - `RESEND_API_KEY` = your Resend API key (`re_...`)
+   - `CONTACT_TO_EMAIL` = `pusuluribipin@gmail.com`
+   - `RESEND_FROM_EMAIL` = `Bipin.dev Portfolio <onboarding@resend.dev>`
+4. Deploy! Vercel automatically serves `frontend/api/contact.js` at `/api/contact` and `frontend/api/health.js` at `/api/health`.
+
+### Optional — Separate FastAPI Backend (Render / Railway / Fly.io)
+If you prefer running the Python FastAPI backend separately:
+1. Deploy `backend/` with Build Command `pip install -r requirements.txt` and Start Command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+2. Add `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and `CORS_ORIGINS=https://your-frontend-domain.vercel.app`.
+3. In Vercel, set `VITE_API_BASE_URL=https://your-backend-service.onrender.com/api`.
